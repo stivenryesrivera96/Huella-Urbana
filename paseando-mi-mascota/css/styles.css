@@ -232,6 +232,27 @@ button { color: inherit; }
 .testimonial-person strong, .testimonial-person small { display: block; }
 .testimonial-person strong { font-family: var(--font-display); font-size: 11px; }
 .testimonial-person small { color: var(--muted); font-size: 9px; }
+.rating-summary { display: inline-flex; margin-top: 20px; padding: 9px 12px; color: var(--ink); background: var(--yellow); border-radius: 8px; font-family: var(--font-display); font-size: 11px; font-weight: 900; }
+.reviews-panel { min-width: 0; }
+.rating-form { padding: 25px; color: var(--ink); background: #fff; border: 1px solid rgba(255,255,255,.65); border-radius: 15px; box-shadow: 0 17px 36px rgba(0,0,0,.14); }
+.rating-form .form-heading { margin-bottom: 14px; padding-bottom: 12px; }
+.rating-form .form-heading h3 { font-size: 19px; }
+.rating-choice { margin: 14px 0; padding: 0; border: 0; }
+.rating-choice legend { margin-bottom: 5px; font-size: 10px; font-weight: 800; }
+.rating-stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 3px; }
+.rating-stars input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.rating-stars label { color: #D8D5CE; cursor: pointer; font-size: 27px; line-height: 1.2; transition: color .15s, transform .15s; }
+.rating-stars label:hover, .rating-stars label:hover ~ label, .rating-stars input:checked ~ label { color: var(--orange); }
+.rating-stars label:hover { transform: translateY(-2px) scale(1.08); }
+.rating-stars input:focus-visible + label { outline: 2px solid var(--forest); outline-offset: 2px; border-radius: 3px; }
+.rating-form .form-bottom { margin-top: 12px; }
+.rating-form .form-bottom .button { min-height: 45px; }
+.reviews-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; margin-top: 15px; }
+.review-card { min-width: 0; padding: 17px; color: var(--ink); background: rgba(255,255,255,.97); border: 1px solid rgba(255,255,255,.5); border-radius: 12px; box-shadow: 0 10px 22px rgba(0,0,0,.1); }
+.review-card__stars { color: var(--orange); font-size: 14px; letter-spacing: .12em; }
+.review-card h4 { margin: 8px 0 2px; font-family: var(--font-display); font-size: 12px; }
+.review-card__meta { color: var(--muted); font-size: 9px; }
+.review-card p { margin: 9px 0 0; color: #555664; font-size: 10px; line-height: 1.55; overflow-wrap: anywhere; }
 
 .faq-section { background: #fff; }
 .faq-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: 10%; }
@@ -256,6 +277,7 @@ button { color: inherit; }
 .booking-decor { position: absolute; color: rgba(255,255,255,.07); pointer-events: none; }
 .booking-decor--one { top: 45px; right: 12%; font-size: 80px; }.booking-decor--two { bottom: 70px; left: 3%; font-size: 70px; transform: rotate(-20deg); }
 .booking-layout { position: relative; z-index: 1; display: grid; grid-template-columns: .66fr 1.34fr; gap: 8%; align-items: start; }
+.booking-workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; align-items: start; }
 .booking-intro { position: sticky; top: 115px; padding-top: 28px; }
 .booking-intro h2 { font-size: clamp(52px, 6vw, 77px); }
 .booking-intro > p { max-width: 330px; margin: 20px 0 28px; color: rgba(255,255,255,.7); font-size: 13px; }
@@ -264,6 +286,12 @@ button { color: inherit; }
 .booking-contact a { width: max-content; margin-top: 3px; color: var(--yellow); font-size: 12px; font-weight: 800; }
 .booking-paw { margin-top: 50px; color: var(--orange); font-size: 48px; transform: rotate(-16deg); }
 .booking-form { padding: 33px 34px; color: var(--ink); background: rgba(255,255,255,.97); border: 1px solid rgba(255,255,255,.75); border-radius: 19px; box-shadow: 0 25px 65px rgba(0,0,0,.28); }
+.appointments-board { min-width: 0; padding: 23px; color: var(--ink); background: rgba(255,255,255,.96); border: 1px solid rgba(255,255,255,.7); border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.22); }
+.appointments-board__heading { padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+.appointments-board__heading .eyebrow { margin-bottom: 5px; font-size: 8px; }
+.appointments-board__heading h3 { margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 900; }
+.appointments-board__heading p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+.appointments-board .entity-list--appointments { max-height: 470px; margin-top: 9px; padding: 0; overflow-y: auto; border: 0; }
 .form-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 21px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
 .form-heading .eyebrow { margin-bottom: 6px; font-size: 8px; }
 .form-heading h3 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 900; }
@@ -313,6 +341,9 @@ button { color: inherit; }
   .testimonial-layout { grid-template-columns: .65fr 1.35fr; gap: 4%; }
   .testimonial-card { flex-basis: 72%; }
   .booking-layout { gap: 5%; }
+  .booking-layout { grid-template-columns: .55fr 1.45fr; }
+  .booking-workspace { grid-template-columns: 1fr; }
+  .appointments-board .entity-list--appointments { max-height: 300px; }
   .footer-main { gap: 4%; }
 }
 @media (max-width: 700px) {
@@ -340,6 +371,7 @@ button { color: inherit; }
   .how-layout { grid-template-columns: 1fr; gap: 45px; }.how-photo-wrap { width: min(290px, 78%); margin: 30px auto 0 25px; }.steps-list::before { left: 28px; }.step { grid-template-columns: 57px 1fr 23px; gap: 13px; padding: 17px 0; }.step__number { width: 57px; height: 57px; font-size: 12px; }.step h3 { font-size: 13px; }.step p { font-size: 10px; }.step__icon { font-size: 16px; }
   .pricing-grid { grid-template-columns: 1fr; gap: 25px; max-width: 420px; margin-inline: auto; }.price-card { min-height: 0; padding: 26px; }.price-card ul { min-height: 0; }.price-card--popular { transform: scale(1.015); }
   .testimonial-layout { grid-template-columns: 1fr; gap: 29px; }.testimonial-intro h2 { font-size: 46px; }.testimonial-controls { position: absolute; right: 17px; }.testimonial-intro { position: relative; }.testimonial-card { flex-basis: min(86%, 340px); min-height: 256px; padding: 22px; }.testimonial-card blockquote { font-size: 13px; }
+  .reviews-list { grid-template-columns: 1fr; }
   .faq-layout { grid-template-columns: 1fr; gap: 30px; }.faq-heading > p { margin-block: 13px 18px; }.faq-item summary { min-height: 61px; font-size: 12px; }
   .booking-layout { grid-template-columns: 1fr; gap: 32px; }.booking-intro { position: relative; top: auto; padding-top: 0; }.booking-intro h2 { font-size: 57px; }.booking-intro > p { margin-block: 14px 18px; }.booking-paw { position: absolute; top: 25px; right: 25px; margin: 0; font-size: 35px; }.booking-form { padding: 24px 19px; }.form-grid { gap: 12px 10px; }.form-field input, .form-field select, .form-field textarea { font-size: 10px; }.form-bottom { align-items: stretch; flex-direction: column; }.form-bottom p { max-width: none; }.form-bottom .button { width: 100%; }
   .final-cta__inner { flex-wrap: wrap; gap: 12px; }.final-cta__paw { width: 45px; height: 45px; font-size: 23px; }.final-cta h2 { font-size: 17px; }.final-cta .eyebrow { font-size: 7px; }.final-cta .button { width: 100%; min-height: 46px; }

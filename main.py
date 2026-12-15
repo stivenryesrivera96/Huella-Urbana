@@ -71,3 +71,15 @@ def consultar_cita(id:int):
 @app.delete("/citas/{id}")
 def eliminar_cita(id: int):
     return controlador.eliminar_cita_controlador(id)
+
+@app.get("/calificaciones/citas")
+def consultar_citas_calificables():
+    return controlador.consultar_citas_calificables_controlador()
+
+@app.get("/calificaciones")
+def consultar_calificaciones():
+    return controlador.consultar_calificaciones_controlador()
+
+@app.post("/calificaciones")
+def crear_calificacion(datos: dict = Body()):
+    return controlador.crear_calificacion_controlador(datos)

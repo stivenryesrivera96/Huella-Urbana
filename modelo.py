@@ -44,6 +44,16 @@ def crear_tablas():
             FOREIGN KEY (paseador_id) REFERENCES paseadores(id)
         )
     """)
+    conexion.execute("""
+        CREATE TABLE IF NOT EXISTS calificaciones (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            cita_id         INTEGER NOT NULL UNIQUE,
+            puntuacion      INTEGER NOT NULL CHECK (puntuacion BETWEEN 1 AND 5),
+            comentario      TEXT NOT NULL,
+            fecha_creacion  TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (cita_id) REFERENCES citas(id)
+        )
+    """)
     conexion.close()
 
 
@@ -88,6 +98,8 @@ def actualizar_paseador_modelo(id,nombre,telefono,zona,precio):
 
 def eliminar_paseador_modelo(id):
     conexion=conectar()
+    conexion.execute("DELETE FROM calificaciones WHERE cita_id IN (SELECT id FROM citas WHERE paseador_id=?)",
+                     (id,))
     conexion.execute("DELETE FROM citas WHERE paseador_id=?",
                      (id,))
     conexion.execute("DELETE FROM paseadores WHERE id=?",
@@ -140,6 +152,8 @@ def actualizar_mascota_modelo(id,nombre,raza,edad,dueno):
 
 def eliminar_mascota_modelo(id):
     conexion=conectar()
+    conexion.execute("DELETE FROM calificaciones WHERE cita_id IN (SELECT id FROM citas WHERE mascota_id=?)",
+                     (id,))
     conexion.execute("DELETE FROM citas WHERE mascota_id=?",
                      (id,))
     conexion.execute("DELETE FROM mascotas WHERE id=?",
@@ -182,6 +196,55 @@ def consultar_cita_modelo(cita_id):
 
 def eliminar_cita_modelo(cita_id):
     conexion=conectar()
+    conexion.execute("DELETE FROM calificaciones WHERE cita_id=?", (cita_id,))
     conexion.execute("DELETE FROM citas WHERE id=?", (cita_id,))
     conexion.commit()
     conexion.close()
+
+def consultar_citas_calificables_modelo():
+    conexion=conectar()
+    registros=conexion.execute("""
+        SELECT citas.id, citas.fecha,
+               mascotas.nombre AS mascota,
+               paseadores.nombre AS paseador
+        FROM citas
+        JOIN mascotas ON citas.mascota_id = mascotas.id
+        JOIN paseadores ON citas.paseador_id = paseadores.id
+        WHERE date(citas.fecha) <= date('now', '-5 hours')
+          AND NOT EXISTS (
+              SELECT 1 FROM calificaciones WHERE calificaciones.cita_id = citas.id
+          )
+        ORDER BY citas.fecha DESC
+    """).fetchall()
+    conexion.close()
+    return [dict(registro) for registro in registros]
+
+def guardar_calificacion_modelo(cita_id, puntuacion, comentario):
+    conexion=conectar()
+    cursor=conexion.execute(
+        "INSERT INTO calificaciones(cita_id,puntuacion,comentario) VALUES(?,?,?)",
+        (cita_id,puntuacion,comentario)
+    )
+    conexion.commit()
+    nuevo_id=cursor.lastrowid
+    conexion.close()
+    return nuevo_id
+
+def consultar_calificaciones_modelo():
+    conexion=conectar()
+    registros=conexion.execute("""
+        SELECT calificaciones.id, calificaciones.cita_id,
+               calificaciones.puntuacion, calificaciones.comentario,
+               calificaciones.fecha_creacion,
+               citas.fecha AS fecha_cita,
+               mascotas.nombre AS mascota,
+               mascotas.dueno AS dueno,
+               paseadores.nombre AS paseador
+        FROM calificaciones
+        JOIN citas ON calificaciones.cita_id = citas.id
+        JOIN mascotas ON citas.mascota_id = mascotas.id
+        JOIN paseadores ON citas.paseador_id = paseadores.id
+        ORDER BY calificaciones.id DESC
+    """).fetchall()
+    conexion.close()
+    return [dict(registro) for registro in registros]

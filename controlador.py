@@ -90,4 +90,33 @@ def consultar_cita_controlador(id):
 def eliminar_cita_controlador(id):
     modelo.eliminar_cita_modelo(id)
     return {"mensaje": "Cita eliminada"}
+
+def consultar_citas_calificables_controlador():
+    return modelo.consultar_citas_calificables_modelo()
+
+def consultar_calificaciones_controlador():
+    return modelo.consultar_calificaciones_modelo()
+
+def crear_calificacion_controlador(datos):
+    revisar(datos, ["cita_id", "puntuacion"])
+    try:
+        cita_id = int(datos["cita_id"])
+        puntuacion = int(datos["puntuacion"])
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=400, detail="La cita y la puntuación deben ser números")
+
+    if puntuacion < 1 or puntuacion > 5:
+        raise HTTPException(status_code=400, detail="La puntuación debe estar entre 1 y 5 estrellas")
+
+    citas_calificables = modelo.consultar_citas_calificables_modelo()
+    if not any(cita["id"] == cita_id for cita in citas_calificables):
+        raise HTTPException(status_code=400, detail="Solo puedes calificar una cita pasada que todavía no tenga calificación")
+
+    comentario = str(datos.get("comentario", "")).strip()
+    try:
+        nuevo_id = modelo.guardar_calificacion_modelo(cita_id, puntuacion, comentario)
+    except sqlite3.IntegrityError:
+        raise HTTPException(status_code=409, detail="Esta cita ya tiene una calificación")
+
+    return {"mensaje": "Calificación guardada", "id": nuevo_id}
         

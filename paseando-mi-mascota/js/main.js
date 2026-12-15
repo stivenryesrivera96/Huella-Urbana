@@ -91,22 +91,6 @@
     });
   }
 
-  const testimonialTrack = document.querySelector(".testimonial-track");
-  const testimonialCards = [...testimonialTrack.children];
-  let testimonialIndex = 0;
-  function moveTestimonials(direction) {
-    const cardWidth = testimonialCards[0].getBoundingClientRect().width;
-    const gap = Number.parseFloat(getComputedStyle(testimonialTrack).gap) || 0;
-    const visibleWidth = testimonialTrack.parentElement.clientWidth;
-    const maxOffset = Math.max(0, testimonialTrack.scrollWidth - visibleWidth);
-    const currentOffset = Math.min(testimonialIndex * (cardWidth + gap), maxOffset);
-    const nextOffset = Math.max(0, Math.min(maxOffset, currentOffset + direction * (cardWidth + gap)));
-    testimonialTrack.style.transform = `translateX(-${nextOffset}px)`;
-    testimonialIndex = cardWidth + gap ? Math.round(nextOffset / (cardWidth + gap)) : 0;
-  }
-  document.querySelectorAll("[data-testimonial]").forEach(button => button.addEventListener("click", () => moveTestimonials(button.dataset.testimonial === "next" ? 1 : -1)));
-  window.addEventListener("resize", () => { testimonialIndex = 0; testimonialTrack.style.transform = "translateX(0)"; });
-
   const API_BASE = "http://127.0.0.1:8000";
   const apiStatus = document.getElementById("api-status");
   const today = new Date();
@@ -182,17 +166,54 @@
       </article>`).join("") : '<p class="empty-state">Todavía no hay citas agendadas.</p>';
   }
 
+  function renderRatingOptions(appointments) {
+    const select = document.getElementById("calificacion-cita");
+    select.innerHTML = appointments.length
+      ? '<option value="">Elige una cita realizada</option>' + appointments.map(appointment =>
+          `<option value="${appointment.id}">${escapeHtml(appointment.fecha)} · ${escapeHtml(appointment.mascota)} con ${escapeHtml(appointment.paseador)}</option>`
+        ).join("")
+      : '<option value="">No hay citas pasadas pendientes de calificar</option>';
+    select.disabled = appointments.length === 0;
+    document.querySelector('#form-calificacion button[type="submit"]').disabled = appointments.length === 0;
+  }
+
+  function renderRatings(ratings) {
+    const list = document.getElementById("lista-calificaciones");
+    const summary = document.getElementById("rating-summary");
+    if (!ratings.length) {
+      list.innerHTML = '<p class="empty-state">Aún no hay calificaciones de citas realizadas.</p>';
+      summary.textContent = "Aún no hay calificaciones.";
+      return;
+    }
+    const average = ratings.reduce((total, rating) => total + Number(rating.puntuacion), 0) / ratings.length;
+    summary.textContent = `★ ${average.toFixed(1)} / 5 · ${ratings.length} ${ratings.length === 1 ? "opinión" : "opiniones"}`;
+    list.innerHTML = ratings.map(rating => {
+      const score = Number(rating.puntuacion);
+      const date = new Date(`${rating.fecha_creacion.replace(" ", "T")}Z`);
+      const created = Number.isNaN(date.getTime()) ? rating.fecha_cita : date.toLocaleDateString("es-CO");
+      return `<article class="review-card">
+        <div class="review-card__stars" aria-label="${score} de 5 estrellas">${"★".repeat(score)}${"☆".repeat(5 - score)}</div>
+        <h4>${escapeHtml(rating.dueno)} · ${escapeHtml(rating.mascota)}</h4>
+        <span class="review-card__meta">Paseo con ${escapeHtml(rating.paseador)} · ${escapeHtml(created)}</span>
+        ${rating.comentario ? `<p>${escapeHtml(rating.comentario)}</p>` : ""}
+      </article>`;
+    }).join("");
+  }
+
   async function loadData() {
     showStatus("Conectando con la base de datos…");
     try {
-      const [walkerData, petData, appointments] = await Promise.all([
-        apiRequest("/paseadores"), apiRequest("/mascotas"), apiRequest("/citas")
+      const [walkerData, petData, appointments, ratings, rateableAppointments] = await Promise.all([
+        apiRequest("/paseadores"), apiRequest("/mascotas"), apiRequest("/citas"),
+        apiRequest("/calificaciones"), apiRequest("/calificaciones/citas")
       ]);
       walkers = walkerData;
       pets = petData;
       renderWalkers();
       renderPets();
       renderAppointments(appointments);
+      renderRatings(ratings);
+      renderRatingOptions(rateableAppointments);
       showStatus("Conectado. Los cambios se guardan en paseadores.db.");
     } catch (error) {
       showStatus(error.message, true);
@@ -298,6 +319,32 @@
       citaResult.hidden = false;
       citaResult.classList.add("is-error");
       citaResult.textContent = error.message;
+    }
+  });
+
+  const ratingForm = document.getElementById("form-calificacion");
+  const ratingResult = document.getElementById("calificacion-result");
+  ratingForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const formData = new FormData(ratingForm);
+    const data = {
+      cita_id: Number(formData.get("cita_id")),
+      puntuacion: Number(formData.get("puntuacion")),
+      comentario: String(formData.get("comentario") || "").trim()
+    };
+    try {
+      await apiRequest("/calificaciones", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+      });
+      ratingResult.hidden = false;
+      ratingResult.classList.remove("is-error");
+      ratingResult.textContent = "Gracias. Tu calificación quedó registrada.";
+      ratingForm.reset();
+      await loadData();
+    } catch (error) {
+      ratingResult.hidden = false;
+      ratingResult.classList.add("is-error");
+      ratingResult.textContent = error.message;
     }
   });
 

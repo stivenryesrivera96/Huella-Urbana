@@ -204,12 +204,26 @@
 
     <section class="testimonial-section" id="opiniones">
       <div class="container testimonial-layout">
-        <div class="testimonial-intro"><span class="eyebrow eyebrow--light"><span></span> Familias felices</span><h2>Ellos ya salen<br><em>a pasear.</em></h2><p>Las mejores historias vienen con patitas y cola.</p><div class="testimonial-controls"><button type="button" data-testimonial="prev" aria-label="Testimonio anterior">←</button><button type="button" data-testimonial="next" aria-label="Siguiente testimonio">→</button></div></div>
-        <div class="testimonial-window"><div class="testimonial-track">
-          <article class="testimonial-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Luna vuelve feliz y relajada. Me encanta recibir sus fotitos durante el paseo; sé que está en buenas manos.”</blockquote><div class="testimonial-person"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Retrato de Laura" loading="lazy"><span><strong>Laura M.</strong><small>Humana de Luna 🐶</small></span></div></article>
-          <article class="testimonial-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“A Milo le cuesta conocer gente nueva, pero tuvo paciencia y ahora espera su paseo junto a la puerta.”</blockquote><div class="testimonial-person"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Retrato de Andrés" loading="lazy"><span><strong>Andrés R.</strong><small>Humano de Milo 🐕</small></span></div></article>
-          <article class="testimonial-card"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“También entendieron el ritmo de Nube, que es una gatita tranquila. Su paseo es nuestro nuevo ritual favorito.”</blockquote><div class="testimonial-person"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&q=80" alt="Retrato de Camila" loading="lazy"><span><strong>Camila P.</strong><small>Humana de Nube 🐈</small></span></div></article>
-        </div></div>
+        <div class="testimonial-intro"><span class="eyebrow eyebrow--light"><span></span> Opiniones de paseos</span><h2>La experiencia<br><em>cuenta.</em></h2><p>Las calificaciones aparecen después de que la fecha de la cita ya pasó.</p><div class="rating-summary" id="rating-summary">Aún no hay calificaciones.</div></div>
+        <div class="reviews-panel">
+          <form class="rating-form" id="form-calificacion">
+            <div class="form-heading"><div><span class="eyebrow"><span></span> Tu opinión</span><h3>Califica un paseo</h3></div></div>
+            <label class="form-field"><span>Cita realizada</span><select name="cita_id" id="calificacion-cita" required><option value="">No hay citas pendientes de calificar</option></select></label>
+            <fieldset class="rating-choice"><legend>¿Cómo calificas el servicio?</legend>
+              <div class="rating-stars">
+                <input type="radio" name="puntuacion" id="rating-5" value="5" required><label for="rating-5" aria-label="5 estrellas">★</label>
+                <input type="radio" name="puntuacion" id="rating-4" value="4"><label for="rating-4" aria-label="4 estrellas">★</label>
+                <input type="radio" name="puntuacion" id="rating-3" value="3"><label for="rating-3" aria-label="3 estrellas">★</label>
+                <input type="radio" name="puntuacion" id="rating-2" value="2"><label for="rating-2" aria-label="2 estrellas">★</label>
+                <input type="radio" name="puntuacion" id="rating-1" value="1"><label for="rating-1" aria-label="1 estrella">★</label>
+              </div>
+            </fieldset>
+            <label class="form-field"><span>Comentario <small>(opcional)</small></span><textarea name="comentario" rows="2" maxlength="600" placeholder="Cuéntanos cómo les fue..."></textarea></label>
+            <div class="form-bottom"><p>Solo se puede calificar una vez cada cita realizada.</p><button class="button button--primary" type="submit">Enviar calificación <span>→</span></button></div>
+            <div class="form-result" id="calificacion-result" role="status" aria-live="polite" hidden></div>
+          </form>
+          <div class="reviews-list" id="lista-calificaciones" aria-live="polite"><p class="empty-state">Cargando calificaciones…</p></div>
+        </div>
       </div>
     </section>
 
@@ -232,18 +246,23 @@
       <div class="booking-decor booking-decor--one">✦</div><div class="booking-decor booking-decor--two">🐾</div>
       <div class="container booking-layout">
         <div class="booking-intro"><span class="eyebrow eyebrow--light"><span></span> Su próxima aventura empieza aquí</span><h2>¡Vamos a<br><em>pasear!</em></h2><p>Cuéntanos un poquito sobre tu compañero y nos pondremos en contacto para coordinar su paseo.</p><div class="booking-contact"><span>¿Prefieres hablar?</span><a href="https://wa.me/573001234567" target="_blank" rel="noreferrer">Escríbenos por WhatsApp ↗</a></div><div class="booking-paw">🐾</div></div>
-        <form class="booking-form" id="form-cita">
-          <div class="form-heading"><div><span class="eyebrow"><span></span> Nueva cita</span><h3>Agenda un paseo</h3></div><span class="form-step">01 <i>/ 01</i></span></div>
-          <p class="booking-schema-note">La cita se guarda con los campos reales de la base de datos: <strong>mascota_id</strong>, <strong>paseador_id</strong> y <strong>fecha</strong>.</p>
-          <div class="form-grid">
-            <label class="form-field form-field--full"><span>Mascota registrada</span><select name="mascota_id" id="cita-mascota" required><option value="">Primero registra una mascota</option></select></label>
-            <label class="form-field form-field--full"><span>Paseador registrado</span><select name="paseador_id" id="cita-paseador" required><option value="">Primero registra un paseador</option></select></label>
-            <label class="form-field form-field--full"><span>Fecha del paseo</span><input name="fecha" id="cita-fecha" type="date" required></label>
-          </div>
-          <div class="form-bottom"><p>La cita quedará guardada con estado “pendiente”.</p><button class="button button--primary" type="submit">Agendar cita <span>→</span></button></div>
-          <div class="form-result" id="cita-result" role="status" aria-live="polite" hidden></div>
-          <div class="entity-list entity-list--appointments" id="lista-citas" aria-live="polite"><p class="empty-state">Cargando citas…</p></div>
-        </form>
+        <div class="booking-workspace">
+          <form class="booking-form" id="form-cita">
+            <div class="form-heading"><div><span class="eyebrow"><span></span> Nueva cita</span><h3>Agenda un paseo</h3></div><span class="form-step">01 <i>/ 01</i></span></div>
+            <p class="booking-schema-note">Elige una mascota y un paseador ya registrados.</p>
+            <div class="form-grid">
+              <label class="form-field form-field--full"><span>Mascota registrada</span><select name="mascota_id" id="cita-mascota" required><option value="">Primero registra una mascota</option></select></label>
+              <label class="form-field form-field--full"><span>Paseador registrado</span><select name="paseador_id" id="cita-paseador" required><option value="">Primero registra un paseador</option></select></label>
+              <label class="form-field form-field--full"><span>Fecha del paseo</span><input name="fecha" id="cita-fecha" type="date" required></label>
+            </div>
+            <div class="form-bottom"><p>La cita quedará guardada con estado “pendiente”.</p><button class="button button--primary" type="submit">Agendar cita <span>→</span></button></div>
+            <div class="form-result" id="cita-result" role="status" aria-live="polite" hidden></div>
+          </form>
+          <aside class="appointments-board" aria-labelledby="appointments-heading">
+            <div class="appointments-board__heading"><span class="eyebrow"><span></span> Agenda</span><h3 id="appointments-heading">Citas registradas</h3><p>Consulta o cancela los paseos agendados.</p></div>
+            <div class="entity-list entity-list--appointments" id="lista-citas" aria-live="polite"><p class="empty-state">Cargando citas…</p></div>
+          </aside>
+        </div>
       </div>
     </section>
 

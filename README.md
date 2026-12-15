@@ -1,6 +1,6 @@
 # Paseando mi Mascota
 
-Aplicación web para administrar paseadores, mascotas y citas de paseo. El backend usa FastAPI y SQLite; la interfaz está en HTML, CSS y JavaScript sin framework.
+Aplicación web para administrar paseadores, mascotas y citas de paseo, y recoger calificaciones de citas realizadas. El backend usa FastAPI y SQLite; la interfaz está en HTML, CSS y JavaScript sin framework.
 
 ## Requisitos
 
