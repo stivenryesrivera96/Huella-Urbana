@@ -1,0 +1,12 @@
+# Datos locales de SQLite
+paseadores.db
+
+# Archivos generados por Python
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales y configuración local
+.venv/
+venv/
+.env
+.vscode/
