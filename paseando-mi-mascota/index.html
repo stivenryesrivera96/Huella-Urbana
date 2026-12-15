@@ -138,27 +138,31 @@
         <div class="management-grid">
           <section class="management-card" aria-labelledby="heading-paseador">
             <div class="management-card__heading"><span class="management-icon">🦮</span><div><span class="eyebrow">Equipo de paseo</span><h3 id="heading-paseador">Paseadores</h3></div></div>
-            <form id="form-paseador" class="entity-form">
-              <input type="hidden" name="id">
-              <label class="form-field"><span>Nombre</span><input name="nombre" required maxlength="100" placeholder="Nombre del paseador"></label>
-              <label class="form-field"><span>Teléfono</span><input name="telefono" type="tel" required maxlength="30" placeholder="300 000 0000"></label>
-              <label class="form-field"><span>Zona</span><input name="zona" required maxlength="100" placeholder="Barrio o localidad"></label>
-              <label class="form-field"><span>Precio por paseo (COP)</span><input name="precio" type="number" min="1" step="1" required placeholder="25000"></label>
-              <div class="entity-form__actions"><button class="button button--primary" type="submit">Guardar paseador <span>→</span></button><button class="button button--cancel" type="button" data-cancel="paseador" hidden>Cancelar</button></div>
-            </form>
-            <div class="entity-list" id="lista-paseadores" aria-live="polite"><p class="empty-state">Cargando paseadores…</p></div>
+            <div class="management-card__body">
+              <form id="form-paseador" class="entity-form">
+                <input type="hidden" name="id">
+                <label class="form-field"><span>Nombre</span><input name="nombre" required maxlength="100" placeholder="Nombre del paseador"></label>
+                <label class="form-field"><span>Teléfono</span><input name="telefono" type="tel" required maxlength="30" placeholder="300 000 0000"></label>
+                <label class="form-field"><span>Zona</span><input name="zona" required maxlength="100" placeholder="Barrio o localidad"></label>
+                <label class="form-field"><span>Precio por paseo (COP)</span><input name="precio" type="number" min="1" step="1" required placeholder="25000"></label>
+                <div class="entity-form__actions"><button class="button button--primary" type="submit">Guardar paseador <span>→</span></button><button class="button button--cancel" type="button" data-cancel="paseador" hidden>Cancelar</button></div>
+              </form>
+              <div class="entity-list" id="lista-paseadores" aria-live="polite"><p class="empty-state">Cargando paseadores…</p></div>
+            </div>
           </section>
           <section class="management-card" aria-labelledby="heading-mascota">
             <div class="management-card__heading"><span class="management-icon management-icon--green">🐾</span><div><span class="eyebrow">Familia peluda</span><h3 id="heading-mascota">Mascotas</h3></div></div>
-            <form id="form-mascota" class="entity-form">
-              <input type="hidden" name="id">
-              <label class="form-field"><span>Nombre</span><input name="nombre" required maxlength="100" placeholder="Nombre de la mascota"></label>
-              <label class="form-field"><span>Raza</span><input name="raza" required maxlength="100" placeholder="Raza"></label>
-              <label class="form-field"><span>Edad (años)</span><input name="edad" type="number" min="0" step="1" required placeholder="2"></label>
-              <label class="form-field"><span>Dueño/a</span><input name="dueno" required maxlength="100" placeholder="Nombre de su humano"></label>
-              <div class="entity-form__actions"><button class="button button--primary" type="submit">Guardar mascota <span>→</span></button><button class="button button--cancel" type="button" data-cancel="mascota" hidden>Cancelar</button></div>
-            </form>
-            <div class="entity-list" id="lista-mascotas" aria-live="polite"><p class="empty-state">Cargando mascotas…</p></div>
+            <div class="management-card__body">
+              <form id="form-mascota" class="entity-form">
+                <input type="hidden" name="id">
+                <label class="form-field"><span>Nombre</span><input name="nombre" required maxlength="100" placeholder="Nombre de la mascota"></label>
+                <label class="form-field"><span>Raza</span><input name="raza" required maxlength="100" placeholder="Raza"></label>
+                <label class="form-field"><span>Edad (años)</span><input name="edad" type="number" min="0" step="1" required placeholder="2"></label>
+                <label class="form-field"><span>Dueño/a</span><input name="dueno" required maxlength="100" placeholder="Nombre de su humano"></label>
+                <div class="entity-form__actions"><button class="button button--primary" type="submit">Guardar mascota <span>→</span></button><button class="button button--cancel" type="button" data-cancel="mascota" hidden>Cancelar</button></div>
+              </form>
+              <div class="entity-list" id="lista-mascotas" aria-live="polite"><p class="empty-state">Cargando mascotas…</p></div>
+            </div>
           </section>
         </div>
       </div>
